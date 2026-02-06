@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Bloom — Букеты</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="Flow.css">
+</head>
+<body>
+
+<header class="header">
+    <h1 class="logo">Bloom</h1>
+</header>
+
+<nav class="nav">
+    <a href="index.html">Главная</a>
+    <a href="bouquets.html">Букеты</a>
+    <a href="about.html">О нас</a>
+    <a href="contacts.html">Контакты</a>
+    <a href="cart.html">Корзина (<span id="cart-count">0</span>)</a>
+    <button id="theme-toggle" class="theme-toggle">🌙</button>
+</nav>
+
+<section class="products">
+    <div class="product-list">
+        <div class="product">
+            <img src="images/roses.jpg">
+            <h3>Розы</h3>
+            <p>1500 ₽</p>
+            <button class="btn btn-buy" onclick="addToCart('Розы',1500,'images/roses.jpg')">Купить</button>
+        </div>
+        <div class="product">
+            <img src="images/tulips.jpg">
+            <h3>Тюльпаны</h3>
+            <p>1200 ₽</p>
+            <button class="btn btn-buy" onclick="addToCart('Тюльпаны',1200,'images/tulips.jpg')">Купить</button>
+        </div>
+        <div class="product">
+            <img src="images/peonies.jpg">
+            <h3>Пионы</h3>
+            <p>2500 ₽</p>
+            <button class="btn btn-buy" onclick="addToCart('Пионы',2500,'images/peonies.jpg')">Купить</button>
+        </div>
+    </div>
+</section>
+
+<div id="toast" class="toast"></div>
+
+<script src="cart.js"></script>
+</body>
+</html>

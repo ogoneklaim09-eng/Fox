@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Bloom — Корзина</title>
+    <link rel="stylesheet" href="Flow.css">
+</head>
+<body>
+
+<header class="header">
+    <h1 class="logo">Bloom</h1>
+</header>
+
+<nav class="nav">
+    <a href="index.html">Главная</a>
+    <a href="bouquets.html">Букеты</a>
+    <a href="about.html">О нас</a>
+    <a href="contacts.html">Контакты</a>
+    <a href="cart.html">Корзина (<span id="cart-count">0</span>)</a>
+    <button id="theme-toggle" class="theme-toggle">🌙</button>
+</nav>
+
+<section class="products">
+    <div id="cart-items"></div>
+</section>
+
+<section class="order">
+    <h2>Оформление заказа</h2>
+
+    <form id="order-form">
+        <div class="form-group">
+            <input type="text" id="name" required>
+            <label for="name">Имя</label>
+        </div>
+
+        <div class="form-group">
+            <input type="tel" id="phone" required>
+            <label for="phone">Телефон</label>
+        </div>
+
+        <div class="form-group">
+            <input type="text" id="address" required>
+            <label for="address">Адрес</label>
+        </div>
+
+        <div class="form-group">
+            <select id="delivery" required>
+                <option value=""></option>
+                <option value="courier">Курьер (+300 ₽)</option>
+                <option value="pickup">Самовывоз</option>
+            </select>
+            <label for="delivery">Способ доставки</label>
+        </div>
+
+        <button class="btn">Оформить заказ</button>
+    </form>
+
+    <p id="order-message"></p>
+</section>
+
+<div id="toast" class="toast"></div>
+
+<script src="cart.js"></script>
+</body>
+</html>

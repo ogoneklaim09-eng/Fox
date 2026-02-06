@@ -1,0 +1,444 @@
+/* ================= RESET ================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ================= THEME VARIABLES ================= */
+:root {
+    --bg: radial-gradient(circle at top, #0f2a1f, #040705 70%);
+    --text: #eafff6;
+    --accent: #7dffbf;
+    --card: linear-gradient(
+        180deg,
+        rgba(20,40,30,0.6),
+        rgba(5,15,10,0.9)
+    );
+    --btn-primary: linear-gradient(180deg, #2affb2, #1b9e70);
+    --btn-secondary: linear-gradient(180deg, #ff4d6d, #b3002d);
+}
+
+body.light {
+    --bg: linear-gradient(180deg, #f4fff9, #e8f6ef);
+    --text: #0f2a1f;
+    --accent: #1b9e70;
+    --card: rgba(255,255,255,0.85);
+    --btn-primary: linear-gradient(180deg, #1b9e70, #138055);
+    --btn-secondary: linear-gradient(180deg, #ff4d6d, #e60036);
+}
+
+/* ================= BODY ================= */
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    transition: background 0.4s, color 0.4s;
+}
+
+/* ================= HEADER ================= */
+.header {
+    padding: 50px 20px;
+    text-align: center;
+    background: linear-gradient(
+        180deg,
+        rgba(20,70,50,0.9),
+        rgba(5,15,10,0.95)
+    );
+    backdrop-filter: blur(12px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+}
+
+body.light .header {
+    background: rgba(255,255,255,0.85);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.logo {
+    font-size: 44px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    animation: bloom 2.5s ease infinite alternate;
+    text-shadow:
+        0 0 15px rgba(125,255,191,0.6),
+        0 0 40px rgba(125,255,191,0.3);
+}
+
+@keyframes bloom {
+    from {
+        letter-spacing: 2px;
+        text-shadow: 0 0 10px rgba(125,255,191,0.4);
+    }
+    to {
+        letter-spacing: 6px;
+        text-shadow:
+            0 0 25px rgba(125,255,191,0.9),
+            0 0 60px rgba(125,255,191,0.5);
+    }
+}
+
+/* ================= NAVIGATION ================= */
+.nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: rgba(5,10,8,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(125,255,191,0.15);
+}
+
+body.light .nav {
+    background: rgba(255,255,255,0.85);
+    border-bottom: 1px solid rgba(27,158,112,0.3);
+}
+
+.nav a {
+    color: var(--text);
+    padding: 14px 22px;
+    text-decoration: none;
+    font-weight: 600;
+    position: relative;
+}
+
+.nav a::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 6px;
+    width: 0;
+    height: 2px;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+    transition: 0.35s;
+    transform: translateX(-50%);
+}
+
+.nav a:hover::after {
+    width: 60%;
+}
+
+.theme-toggle {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: var(--accent);
+    margin-left: 8px;
+}
+
+/* ================= HERO ================= */
+.hero {
+    padding: 90px 20px;
+    text-align: center;
+}
+
+.hero h2 {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    font-size: 18px;
+    color: rgba(200,255,230,0.8);
+}
+
+body.light .hero p {
+    color: rgba(27,158,112,0.9);
+}
+
+/* ================= PARALLAX ================= */
+.parallax {
+    position: relative;
+    background:
+        radial-gradient(circle at center, rgba(125,255,191,0.15), transparent 60%);
+}
+
+/* ================= BUTTONS ================= */
+.btn {
+    display: inline-block;
+    padding: 15px 40px;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+    background: var(--btn-primary);
+    box-shadow:
+        0 0 25px rgba(42,255,178,0.7),
+        0 10px 0 #0e5f45,
+        0 25px 45px rgba(0,0,0,0.7);
+    transition: 0.15s ease;
+}
+
+.btn-secondary {
+    background: var(--btn-secondary);
+    box-shadow:
+        0 0 25px rgba(255,77,109,0.7),
+        0 10px 0 #5f0018,
+        0 25px 45px rgba(0,0,0,0.7);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+.btn:active {
+    transform: translateY(6px);
+    box-shadow:
+        0 0 15px rgba(42,255,178,0.4),
+        0 4px 0 #0e5f45;
+}
+
+/* ================= PRODUCTS ================= */
+.products {
+    padding: 70px 20px;
+}
+
+.product-list {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+}
+
+.product {
+    position: relative;
+    padding: 24px 24px 80px;
+    border-radius: 22px;
+    text-align: center;
+    background: var(--card);
+    backdrop-filter: blur(14px);
+    box-shadow:
+        inset 0 0 0 1px rgba(125,255,191,0.15),
+        0 30px 70px rgba(0,0,0,0.85);
+    transition: 0.35s;
+    animation: fadeUp 0.8s ease both;
+}
+
+.product:hover {
+    transform: translateY(-10px) scale(1.02);
+}
+
+.product img {
+    width: 82%;
+    max-height: 150px;
+    object-fit: cover;
+    border-radius: 16px;
+    margin-bottom: 18px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.7);
+}
+
+.product h3 {
+    font-size: 21px;
+    color: var(--accent);
+}
+
+.product p {
+    font-size: 18px;
+}
+
+/* BUY BUTTON */
+.btn-buy {
+    position: absolute;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%) translateY(25px);
+    opacity: 0;
+    background: var(--btn-secondary);
+    box-shadow:
+        0 0 20px rgba(255,77,109,0.7),
+        0 8px 0 #5f0018;
+}
+
+.product:hover .btn-buy {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ================= CART ================= */
+.cart-item {
+    background: var(--card);
+    backdrop-filter: blur(14px);
+    border-radius: 22px;
+    padding: 22px;
+    max-width: 280px;
+    margin: 25px auto;
+    text-align: center;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.85);
+    animation: fadeUp 0.8s ease both;
+}
+
+.cart-item img {
+    width: 78%;
+    border-radius: 14px;
+    margin-bottom: 12px;
+}
+
+.cart-controls {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin: 14px 0;
+}
+
+.cart-controls button {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    background: var(--btn-primary);
+    color: white;
+}
+
+.remove-btn {
+    background: var(--btn-secondary);
+    border: none;
+    padding: 8px 18px;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+}
+
+/* ================= ORDER FORM ================= */
+.order {
+    max-width: 500px;
+    margin: 60px auto;
+    padding: 20px 30px;
+    background: rgba(5,15,10,0.7);
+    backdrop-filter: blur(18px);
+    border-radius: 18px;
+    box-shadow:
+        0 0 20px rgba(29,255,180,0.3),
+        0 20px 60px rgba(0,0,0,0.7);
+    border: 1px solid rgba(125,255,191,0.25);
+    animation: fadeUp 0.8s ease both;
+}
+
+.order h2 {
+    text-align: center;
+    font-size: 26px;
+    margin-bottom: 18px;
+    color: var(--accent);
+    text-shadow: 0 0 12px rgba(125,255,191,0.7);
+}
+
+/* ================= FLOATING LABELS ================= */
+.form-group {
+    position: relative;
+    margin: 14px 0;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 16px 14px 12px;
+    background: rgba(5,15,10,0.8);
+    color: var(--text);
+    border: none;
+    border-radius: 12px;
+    box-shadow:
+        inset 0 0 0 1px rgba(125,255,191,0.25),
+        0 0 20px rgba(0,0,0,0.5);
+    font-size: 16px;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+.form-group label {
+    position: absolute;
+    left: 14px;
+    top: 16px;
+    color: rgba(200,255,230,0.7);
+    font-size: 16px;
+    pointer-events: none;
+    transition: 0.3s ease, color 0.2s ease;
+}
+
+.form-group input:focus + label,
+.form-group input:not(:placeholder-shown) + label,
+.form-group select:focus + label,
+.form-group select:not([value=""]) + label {
+    top: -10px;
+    font-size: 13px;
+    color: var(--accent);
+    text-shadow: 0 0 8px rgba(125,255,191,0.6);
+}
+
+/* ================= ERROR HIGHLIGHT ================= */
+.form-group input.error,
+.form-group select.error {
+    animation: pulse-error 0.5s ease;
+    border: 2px solid #ff4d6d !important;
+    box-shadow:
+        0 0 10px rgba(255,77,109,0.8),
+        0 0 25px rgba(255,77,109,0.5);
+}
+
+@keyframes pulse-error {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+
+/* ================= TOOLTIP ================= */
+.tooltip {
+    position: absolute;
+    left: 14px;
+    bottom: -22px;
+    background: #ff4d6d;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    color: white;
+    opacity: 0;
+    transform: translateY(6px);
+    pointer-events: none;
+    transition: 0.25s ease;
+    box-shadow:
+        0 0 8px rgba(255,77,109,0.7),
+        0 2px 6px rgba(0,0,0,0.5);
+}
+
+.form-group.show-tooltip .tooltip {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ================= TOAST ================= */
+.toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--btn-primary);
+    padding: 16px 26px;
+    border-radius: 16px;
+    color: white;
+    opacity: 0;
+    transform: translateY(25px);
+    transition: 0.4s;
+    box-shadow: 0 0 35px rgba(42,255,178,0.9);
+    z-index: 999;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ================= ANIMATIONS ================= */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 600px) {
+    .logo { font-size: 32px; }
+    .hero h2 { font-size: 26px; }
+}
